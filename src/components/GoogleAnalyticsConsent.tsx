@@ -8,13 +8,30 @@ declare global {
   interface Window {
     gtag: (...args: unknown[]) => void;
     dataLayer: unknown[];
+    fbq: (...args: unknown[]) => void;
   }
 }
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
 function safeGtag(...args: Parameters<Window["gtag"]>) {
   if (typeof window !== "undefined" && window.gtag) window.gtag(...args);
+}
+
+function safeFbq(...args: Parameters<Window["fbq"]>) {
+  if (typeof window !== "undefined" && window.fbq) window.fbq(...args);
+}
+
+// fbq('init', ...) must fire at most once, and only after marketing consent —
+// the base library (loaded unconditionally in layout.tsx) queues calls safely
+// before that, so this just gates the actual init/PageView.
+let metaPixelInitialized = false;
+function initMetaPixel() {
+  if (metaPixelInitialized || !META_PIXEL_ID) return;
+  safeFbq("init", META_PIXEL_ID);
+  safeFbq("track", "PageView");
+  metaPixelInitialized = true;
 }
 
 // ── Existing events ───────────────────────────────────────────────────────
@@ -30,6 +47,7 @@ export function trackWhatsAppClick(source: string, params?: Record<string, unkno
     value: 1,
     ...params,
   });
+  safeFbq("track", "Contact", { source, ...params });
 }
 
 export function trackLeadForm(source: string) {
@@ -57,6 +75,11 @@ export function trackPropertyView(params: {
   page_path: string;
 }) {
   safeGtag("event", "property_view", params);
+  safeFbq("track", "ViewContent", {
+    content_name: params.property_title,
+    content_ids: [params.property_slug],
+    content_type: "product",
+  });
 }
 
 export function trackLeadFormStart(
@@ -78,6 +101,7 @@ export function trackLeadFormSuccess(
   params?: { property_slug?: string; lang?: string; source?: string }
 ) {
   safeGtag("event", "lead_form_success", { form_name, ...params, value: 1 });
+  safeFbq("track", "Lead", { content_name: form_name, ...params });
 }
 
 export function trackLeadFormError(
@@ -137,17 +161,19 @@ export default function GoogleAnalyticsConsent() {
     try {
       const stored = localStorage.getItem("cookieConsentV1");
       if (stored) {
-        const prefs = JSON.parse(stored) as { analytics?: boolean };
+        const prefs = JSON.parse(stored) as { analytics?: boolean; marketing?: boolean };
         if (prefs.analytics && window.gtag) {
           window.gtag("consent", "update", { analytics_storage: "granted" });
           window.gtag("config", GA_ID, { send_page_view: true });
         }
+        if (prefs.marketing) initMetaPixel();
       }
     } catch {}
 
     // Live consent decisions from CookieNotice
     const consentHandler = (e: Event) => {
-      const prefs = (e as CustomEvent<{ analytics: boolean }>).detail;
+      const prefs = (e as CustomEvent<{ analytics: boolean; marketing: boolean }>).detail;
+      if (prefs.marketing) initMetaPixel();
       if (!window.gtag) return;
       if (prefs.analytics) {
         window.gtag("consent", "update", {
