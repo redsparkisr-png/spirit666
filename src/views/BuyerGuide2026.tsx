@@ -107,10 +107,10 @@ const CHAPTERS = [
 ];
 
 const STATS = [
-  { value: "₪27,400", label: "Avg ₪/m² (Q1 2025)" },
-  { value: "+13.5%", label: "Year-on-Year Growth" },
-  { value: "22%", label: "Foreign Buyers" },
-  { value: "15%", label: "English-Speaking Residents" },
+  { value: "₪27,400", label: "Avg ₪/m² (Q1 2025)", labelHe: "מחיר ממוצע למ\"ר (רבעון 1, 2025)" },
+  { value: "+13.5%", label: "Year-on-Year Growth", labelHe: "עלייה שנתית" },
+  { value: "22%", label: "Foreign Buyers", labelHe: "רוכשים מחו\"ל" },
+  { value: "15%", label: "English-Speaking Residents", labelHe: "תושבים דוברי אנגלית" },
 ];
 
 function GuideLandingPage({ lang }: GuideLandingProps) {
@@ -131,7 +131,7 @@ function GuideLandingPage({ lang }: GuideLandingProps) {
       <section className="bg-primary py-16 md:py-24">
         <div className="container px-6 text-center max-w-3xl mx-auto">
           <p className="text-xs tracking-[0.3em] uppercase font-body text-gold mb-4">
-            Spirit Real Estate · Zichron Yaakov
+            {isHe ? "ספיריט נדל\"ן · זכרון יעקב" : "Spirit Real Estate · Zichron Yaakov"}
           </p>
           <h1 className="font-display font-bold text-4xl md:text-5xl text-primary-foreground leading-tight mb-4">
             {isHe ? "המדריך לרוכשי נדל\"ן בזכרון יעקב 2026" : "Zichron Yaakov Buyer Blueprint 2026"}
@@ -146,7 +146,7 @@ function GuideLandingPage({ lang }: GuideLandingProps) {
             {STATS.map((s) => (
               <div key={s.label} className="bg-primary-foreground/8 rounded-xl p-4 border border-primary-foreground/15">
                 <p className="font-display text-2xl font-semibold text-gold">{s.value}</p>
-                <p className="font-body text-xs text-primary-foreground/65 mt-1 leading-snug">{s.label}</p>
+                <p className="font-body text-xs text-primary-foreground/65 mt-1 leading-snug">{isHe ? s.labelHe : s.label}</p>
               </div>
             ))}
           </div>
@@ -298,15 +298,9 @@ const BuyerGuide2026 = () => {
     return () => { robots?.setAttribute("content", "index, follow"); };
   }, [accessStatus, lang]);
 
-  if (accessStatus === "loading") {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  if (accessStatus === "denied") {
+  // Render the public teaser while access is unresolved (incl. SSR) so crawlers
+  // get the H1 and content instead of an empty spinner.
+  if (accessStatus !== "granted") {
     return <GuideLandingPage lang={lang} />;
   }
 

@@ -167,7 +167,7 @@ export async function generateMetadata({
   const priceText = property.price_label
     ? property.price_label
     : property.price_number
-      ? (l === "he" ? `₪${Number(property.price_number).toLocaleString()}` : `ILS ${Number(property.price_number).toLocaleString()}`)
+      ? (l === "he" ? `₪${schemaPrice(Number(property.price_number)).toLocaleString("en-US")}` : `ILS ${schemaPrice(Number(property.price_number)).toLocaleString("en-US")}`)
       : (l === "he" ? "מחיר לפי בקשה" : "Price Upon Request");
   const roomsText = property.bedrooms ? (l === "he" ? `${property.bedrooms} חדרים` : `${property.bedrooms} rooms`) : null;
   const neighborhoodText = propertyNeighborhoodNote(property, l) || property.location;
@@ -175,7 +175,7 @@ export async function generateMetadata({
   const ogDescription = factsLine ? `${factsLine} — ${description}` : description;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: url,
