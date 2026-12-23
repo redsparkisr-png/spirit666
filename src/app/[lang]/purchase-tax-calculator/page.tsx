@@ -41,7 +41,7 @@ export default async function PurchaseTaxCalculatorPage({ params }: { params: Pr
           },
           {
             q: "כמה משלמים תושבי חוץ ומשקיעים?",
-            a: "רוכש דירה נוספת — ובכלל זה, כברירת מחדל, תושב חוץ — משלם 8% על השווי עד ₪6,055,070 ו-10% מעל לכך, מהשקל הראשון. מדרגות המשקיע חלות מכוח הוראת שעה עד 31 בדצמבר 2026.",
+            a: "רוכש דירה נוספת — ובכלל זה, כברירת מחדל, תושב חוץ — משלם 8% על השווי עד ₪6,055,070 ו-10% מעל לכך, מהשקל הראשון. המדרגות לדירה נוספת חלות מכוח הוראת שעה שהוארכה עד 10 בפברואר 2027 (כולל). ייתכן שהן ישתנו לאחר מועד זה.",
           },
           {
             q: "האם עולים חדשים משלמים פחות מס רכישה?",
@@ -59,7 +59,7 @@ export default async function PurchaseTaxCalculatorPage({ params }: { params: Pr
           },
           {
             q: "What do foreign residents and investors pay?",
-            a: "A buyer of an additional home — including, by default, a foreign resident — pays 8% on the value up to ₪6,055,070 and 10% above it, from the first shekel. This investor schedule applies under a temporary order through 31 December 2026.",
+            a: "A buyer of an additional home — including, by default, a foreign resident — pays 8% on the value up to ₪6,055,070 and 10% above it, from the first shekel. The additional-home schedule applies under a temporary order extended through 10 February 2027 (inclusive). The rates may change after that date.",
           },
           {
             q: "Do new immigrants (olim) pay less purchase tax?",

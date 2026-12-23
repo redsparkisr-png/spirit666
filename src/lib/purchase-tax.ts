@@ -7,7 +7,11 @@
  * below are stable until 15 Jan 2028 and do not shift mid-year.
  *
  * The investor / additional-home schedule (8% / 10%) runs under a temporary
- * order through 31 Dec 2026; re-verify before that date.
+ * order that was due to expire on 31 Dec 2026 and was extended through
+ * 10 Feb 2027 (inclusive) under section 38 of Basic Law: The Knesset. Rates may
+ * change after that date; re-verify before it.
+ * Source: Israel Tax Authority notice, 12 Oct 2026,
+ * https://www.gov.il/he/pages/pa121026-2
  *
  * This is an estimate tool, not tax advice. The Oleh (new-immigrant) track is
  * intentionally NOT computed here: its thresholds and eligibility depend on
@@ -18,6 +22,8 @@
 export const PURCHASE_TAX_VERIFIED_ON = "2026-07-06";
 export const PURCHASE_TAX_VALID_FROM = "2025-01-16";
 export const PURCHASE_TAX_VALID_TO = "2028-01-15";
+/** Last day of the temporary order behind the ADDITIONAL_HOME schedule. */
+export const ADDITIONAL_HOME_VALID_TO = "2027-02-10";
 export const TAX_AUTHORITY_SIMULATOR =
   "https://www.gov.il/he/service/real_eatate_taxsimulator";
 

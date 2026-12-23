@@ -7,6 +7,7 @@ import {
   calcPurchaseTax,
   TAX_AUTHORITY_SIMULATOR,
   PURCHASE_TAX_VALID_TO,
+  ADDITIONAL_HOME_VALID_TO,
   type BuyerType,
 } from "@/lib/purchase-tax";
 
@@ -43,6 +44,7 @@ const S = {
     waText: "Hi Spirit, I used the purchase-tax calculator and I'd like a full buying-cost breakdown. The property price is around ₪",
     waTextOleh: "Hi Spirit, I'm a new immigrant (Oleh) and I'd like a personal purchase-tax calculation. The property price is around ₪",
     disclaimer: `Estimate based on Israel Tax Authority brackets in effect through ${fmtDate(PURCHASE_TAX_VALID_TO, "en")}. This is not tax advice — confirm your exact liability with us or your lawyer.`,
+    disclaimerAdditional: `Estimate based on the Israel Tax Authority additional-home brackets, in effect through ${fmtDate(ADDITIONAL_HOME_VALID_TO, "en")}. The rates may change after that date. This is not tax advice — confirm your exact liability with us or your lawyer.`,
     official: "Official Tax Authority simulator",
     enterPrice: "Enter a price to see the estimate.",
   },
@@ -73,6 +75,7 @@ const S = {
     waText: "היי ספיריט, השתמשתי במחשבון מס הרכישה ואשמח לפירוט מלא של עלויות הרכישה. מחיר הנכס בסביבות ₪",
     waTextOleh: "היי ספיריט, אני עולה חדש/ה ואשמח לחישוב מס רכישה אישי. מחיר הנכס בסביבות ₪",
     disclaimer: `אומדן לפי מדרגות רשות המסים התקפות עד ${fmtDate(PURCHASE_TAX_VALID_TO, "he")}. אין באמור ייעוץ מס — יש לאמת את החבות המדויקת מולנו או מול עורך הדין שלכם.`,
+    disclaimerAdditional: `אומדן לפי מדרגות רשות המסים לדירה נוספת, התקפות עד ${fmtDate(ADDITIONAL_HOME_VALID_TO, "he")}. ייתכן שהמדרגות ישתנו לאחר מועד זה. אין באמור ייעוץ מס — יש לאמת את החבות המדויקת מולנו או מול עורך הדין שלכם.`,
     official: "סימולטור רשות המסים הרשמי",
     enterPrice: "הזינו מחיר כדי לראות את האומדן.",
   },
@@ -240,7 +243,7 @@ const PurchaseTaxWidget = ({ lang }: { lang: "en" | "he" }) => {
         <div className="flex items-start gap-2 text-[11px] font-body text-muted-foreground/80 leading-relaxed">
           <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden />
           <p>
-            {t.disclaimer}{" "}
+            {buyerType === "additional" ? t.disclaimerAdditional : t.disclaimer}{" "}
             <a
               href={TAX_AUTHORITY_SIMULATOR}
               target="_blank"
